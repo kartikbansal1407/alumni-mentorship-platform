@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing role and metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "alumni", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role", "createdAt"]
+    },
+    "Mentor": {
+      "title": "Mentor",
+      "description": "Mentor profile with professional experience and availability details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "domain": { "type": "string" },
+        "experience": { "type": "number" },
+        "bio": { "type": "string" },
+        "availability": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "email", "domain", "experience", "bio", "availability", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Booking request from a student to a mentor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "mentorId": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "topic": { "type": "string" },
+        "dateTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "mentorId", "mentorName", "studentId", "studentName", "studentEmail", "topic", "dateTime", "status", "createdAt", "updatedAt"]
+    },
+    "Discussion": {
+      "title": "Discussion",
+      "description": "Discussion forum post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["student", "alumni", "admin"] },
+        "category": { "type": "string" },
+        "likesCount": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "repliesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "content", "authorId", "authorName", "authorRole", "category", "likesCount", "likedBy", "repliesCount", "createdAt"]
+    },
+    "Reply": {
+      "title": "Reply",
+      "description": "Reply to a discussion forum post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["student", "alumni", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "content", "authorId", "authorName", "authorRole", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "mentors/{mentorId}": {
+      "schema": "Mentor",
+      "description": "Mentor profiles"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Booking request documents"
+    },
+    "discussions/{postId}": {
+      "schema": "Discussion",
+      "description": "Discussion board post documents"
+    },
+    "discussions/{postId}/replies/{replyId}": {
+      "schema": "Reply",
+      "description": "Replies subcollection under a discussion post"
+    }
+  }
+}

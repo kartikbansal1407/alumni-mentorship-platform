@@ -1,0 +1,6 @@
+{
+  "name": "Alumni Mentorship Platform",
+  "description": "A polished web platform for students to connect with graduated alumni mentors, book guidance sessions, and participate in open career discussions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
